@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ username }} • Instagram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            color: #262626;
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #dbdbdb;
+            padding: 0 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 935px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-family: 'Lobster Two', cursive;
+            font-size: 24px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-search {
+            width: 215px;
+            padding: 6px 10px;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            background: #fafafa;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .nav-icon {
+            font-size: 22px;
+            color: #262626;
+            text-decoration: none;
+        }
+
+        .nav-profile {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .profile-container {
+            max-width: 935px;
+            margin: 80px auto 0;
+            padding: 0 20px;
+        }
+
+        .profile-header {
+            display: flex;
+            gap: 60px;
+            margin-bottom: 44px;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-username {
+            font-size: 28px;
+            font-weight: 300;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .profile-btn {
+            padding: 6px 24px;
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+            background: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .profile-btn.primary {
+            background: #0095f6;
+            color: white;
+            border-color: #0095f6;
+        }
+
+        .profile-btn.following {
+            background: white;
+            color: #262626;
+            border-color: #dbdbdb;
+        }
+
+        .profile-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+
+        .profile-stat {
+            font-size: 16px;
+        }
+
+        .profile-stat span {
+            font-weight: 600;
+        }
+
+        .profile-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .profile-bio {
+            line-height: 1.5;
+            color: #262626;
+        }
+
+        .profile-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            border-top: 1px solid #dbdbdb;
+            margin-bottom: 20px;
+        }
+
+        .profile-tab {
+            padding: 16px 0;
+            font-size: 12px;
+            font-weight: 600;
+            color: #8e8e8e;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .profile-tab.active {
+            color: #262626;
+            border-top: 1px solid #262626;
+            margin-top: -1px;
+        }
+
+        .profile-posts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .profile-post {
+            aspect-ratio: 1;
+            background: #dbdbdb;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .profile-post img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-post:hover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .no-posts {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px;
+            color: #8e8e8e;
+        }
+
+        .no-posts i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #8e8e8e;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/home" class="nav-logo">Instagram</a>
+            <input type="text" class="nav-search" placeholder="Search">
+            <div class="nav-icons">
+                <a href="/home" class="nav-icon"><i class="fas fa-home"></i></a>
+                <a href="#" class="nav-icon"><i class="fas fa-paper-plane"></i></a>
+                <a href="#" class="nav-icon"><i class="fas fa-compass"></i></a>
+                <a href="#" class="nav-icon"><i class="fas fa-heart"></i></a>
+                <a href="/profile/{{ logged_in_user }}" class="nav-profile">
+                    {{ logged_in_user|first|upper }}
+                </a>
+                <a href="/logout" class="nav-icon" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">{{ username|first|upper }}</div>
+            <div class="profile-info">
+                <div class="profile-top">
+                    <h1 class="profile-username" id="profileUsername">{{ username }}</h1>
+                    <div id="followButtonContainer">
+                        <!-- Follow button will be inserted here -->
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="profile-stat"><span id="postsCount">0</span> posts</div>
+                    <div class="profile-stat"><span id="followersCount">0</span> followers</div>
+                    <div class="profile-stat"><span id="followingCount">0</span> following</div>
+                </div>
+                <div class="profile-name" id="profileName">Loading...</div>
+                <div class="profile-bio" id="profileBio"></div>
+            </div>
+        </div>
+
+        <div class="profile-tabs">
+            <a href="#" class="profile-tab active"><i class="fas fa-table-cells"></i> Posts</a>
+            <a href="#" class="profile-tab"><i class="fas fa-tv"></i> Reels</a>
+            <a href="#" class="profile-tab"><i class="fas fa-bookmark"></i> Saved</a>
+            <a href="#" class="profile-tab"><i class="fas fa-user-tag"></i> Tagged</a>
+        </div>
+
+        <div class="profile-posts" id="profilePosts">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading posts...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isFollowing = false;
+        let isOwnProfile = false;
+
+        async function loadProfile() {
+            const res = await fetch(`/api/users/profile/{{ username }}`, {credentials: "include"});
+            const user = await res.json();
+
+            document.getElementById("profileUsername").innerText = user.username;
+            document.getElementById("profileAvatar").innerText = user.username[0].toUpperCase();
+            document.getElementById("profileName").innerText = user.name || user.username;
+            document.getElementById("postsCount").innerText = user.posts_count || 0;
+            document.getElementById("followersCount").innerText = user.followers_count || 0;
+            document.getElementById("followingCount").innerText = user.following_count || 0;
+
+            await checkFollowStatus();
+            loadUserPosts();
+        }
+
+        async function checkFollowStatus() {
+            const res = await fetch(`/api/users/follow-status/{{ username }}`, {
+                credentials: "include"
+            });
+
+            const data = await res.json();
+            isFollowing = data.is_following;
+            isOwnProfile = data.is_own_profile;
+
+            renderFollowButton();
+        }
+
+        function renderFollowButton() {
+            const container = document.getElementById("followButtonContainer");
+            
+            if (isOwnProfile) {
+                container.innerHTML = `
+                    <button class="profile-btn" onclick="window.location.href='/settings'">
+                        Edit Profile
+                    </button>
+                `;
+            } else {
+                if (isFollowing) {
+                    container.innerHTML = `
+                        <button class="profile-btn following" onclick="toggleFollow()" id="followBtn">
+                            Following
+                        </button>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <button class="profile-btn primary" onclick="toggleFollow()" id="followBtn">
+                            Follow
+                        </button>
+                    `;
+                }
+            }
+        }
+
+        async function toggleFollow() {
+            const btn = document.getElementById("followBtn");
+            btn.disabled = true;
+
+            const endpoint = isFollowing ? "unfollow" : "follow";
+            
+            const res = await fetch(`/api/users/${endpoint}/{{ username }}`, {
+                method: "POST",
+                credentials: "include"
+            });
+
+            if (res.ok) {
+                isFollowing = !isFollowing;
+                
+                // Update follower count
+                const currentCount = parseInt(document.getElementById("followersCount").innerText);
+                document.getElementById("followersCount").innerText = isFollowing ? currentCount + 1 : currentCount - 1;
+                
+                renderFollowButton();
+            } else {
+                alert("Failed to " + endpoint);
+                btn.disabled = false;
+            }
+        }
+
+        async function loadUserPosts() {
+            const res = await fetch(`/api/posts/user/{{ username }}`, {
+                credentials: "include"
+            });
+
+            const data = await res.json();
+            const container = document.getElementById("profilePosts");
+
+            if (!data.posts || data.posts.length === 0) {
+                container.innerHTML = `
+                    <div class="no-posts">
+                        <i class="fas fa-camera"></i>
+                        <p>No posts yet</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = "";
+            data.posts.forEach(post => {
+                const postDiv = document.createElement('div');
+                postDiv.className = 'profile-post';
+                
+                if (post.image_url) {
+                    postDiv.innerHTML = `<img src="${post.image_url}">`;
+                } else {
+                    postDiv.innerHTML = `<div style="background:#eee;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#8e8e8e;">${post.content.substring(0, 50)}</div>`;
+                }
+                
+                container.appendChild(postDiv);
+            });
+        }
+
+        window.onload = loadProfile;
+    </script>
+</body>
+</html>

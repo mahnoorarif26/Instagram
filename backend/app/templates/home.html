@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            color: #262626;
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #dbdbdb;
+            padding: 0 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 975px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-family: 'Lobster Two', cursive;
+            font-size: 24px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-search {
+            width: 215px;
+            padding: 6px 10px;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            background: #fafafa;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .nav-search:focus {
+            outline: none;
+            text-align: left;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .nav-icon {
+            font-size: 22px;
+            color: #262626;
+            text-decoration: none;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #ff3040;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .nav-profile {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 975px;
+            margin: 80px auto 0;
+            padding: 30px 20px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .feed {
+            flex: 1;
+            max-width: 614px;
+        }
+
+        .create-post-card {
+            background: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .create-post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .create-post-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .create-post-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 12px;
+        }
+
+        .create-post-input:focus {
+            outline: none;
+            border-color: #a8a8a8;
+        }
+
+        .create-post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .image-url-input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #dbdbdb;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .image-url-input:focus {
+            outline: none;
+            border-color: #a8a8a8;
+        }
+
+        .post-btn {
+            background: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 24px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .post-btn:hover:not(:disabled) {
+            background: #0081d9;
+        }
+
+        .post-btn:disabled {
+            background: #b3d4ff;
+            cursor: not-allowed;
+        }
+
+        .post-card {
+            background: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            gap: 12px;
+        }
+
+        .post-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .post-username {
+            font-weight: 600;
+            color: #262626;
+            text-decoration: none;
+        }
+
+        .post-username:hover {
+            text-decoration: underline;
+        }
+
+        .post-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .post-actions {
+            padding: 16px;
+            display: flex;
+            gap: 16px;
+            font-size: 24px;
+        }
+
+        .post-action {
+            cursor: pointer;
+            color: #262626;
+            transition: transform 0.2s;
+        }
+
+        .post-action:hover {
+            transform: scale(1.1);
+        }
+
+        .post-action.liked {
+            color: #ed4956;
+            animation: likeAnimation 0.3s ease;
+        }
+
+        @keyframes likeAnimation {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .post-likes {
+            padding: 0 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .post-caption {
+            padding: 0 16px 16px;
+            line-height: 1.5;
+        }
+
+        .post-caption .post-username {
+            margin-right: 8px;
+        }
+
+        .post-time {
+            padding: 0 16px 16px;
+            color: #8e8e8e;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #8e8e8e;
+        }
+
+        .sidebar {
+            width: 293px;
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .profile-info a {
+            font-weight: 600;
+            text-decoration: none;
+            color: #262626;
+        }
+
+        .profile-info a:hover {
+            color: #8e8e8e;
+        }
+
+        .user-full-name {
+            color: #8e8e8e;
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .suggestions-section {
+            margin-top: 24px;
+        }
+
+        .suggestions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .suggestions-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #8e8e8e;
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .suggestion-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .suggestion-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .suggestion-username {
+            font-weight: 600;
+            font-size: 14px;
+            color: #262626;
+            text-decoration: none;
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .suggestion-username:hover {
+            text-decoration: underline;
+        }
+
+        .suggestion-name {
+            font-size: 12px;
+            color: #8e8e8e;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .follow-btn {
+            background: transparent;
+            border: none;
+            color: #0095f6;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        .follow-btn:hover {
+            color: #00376b;
+        }
+
+        .follow-btn:disabled {
+            color: #8e8e8e;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            margin-top: 24px;
+            color: #c7c7c7;
+            font-size: 11px;
+            line-height: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .footer-link {
+            color: #c7c7c7;
+            text-decoration: none;
+        }
+
+        @media (max-width: 1000px) {
+            .sidebar {
+                display: none;
+            }
+            
+            .container {
+                justify-content: center;
+            }
+
+            .nav-search {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .create-post-actions {
+                flex-direction: column;
+            }
+
+            .image-url-input {
+                width: 100%;
+            }
+
+            .post-btn {
+                width: 100%;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/home" class="nav-logo">Instagram</a>
+            <input type="text" class="nav-search" placeholder="Search" id="searchInput">
+            <div class="nav-icons">
+                <a href="/home" class="nav-icon"><i class="fas fa-home"></i></a>
+                <a href="#" class="nav-icon"><i class="fas fa-paper-plane"></i></a>
+                <a href="#" class="nav-icon"><i class="fas fa-compass"></i></a>
+                <a href="#" class="nav-icon" onclick="showActivities()">
+                    <i class="fas fa-heart"></i>
+                    <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                </a>
+                <a href="/profile/{{ username }}" class="nav-profile" id="profileInitial">{{ username|first|upper }}</a>
+                <a href="/logout" class="nav-icon" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="feed">
+            <!-- Create Post Card -->
+            <div class="create-post-card">
+                <div class="create-post-header">
+                    <div class="create-post-avatar" id="createPostAvatar">{{ username|first|upper }}</div>
+                    <span style="font-weight: 600; color: #262626;">Create a post</span>
+                </div>
+                <textarea 
+                    id="postContent" 
+                    class="create-post-input" 
+                    placeholder="What's on your mind, {{ username }}?"
+                ></textarea>
+                <div class="create-post-actions">
+                    <input 
+                        type="text" 
+                        id="imageUrl" 
+                        class="image-url-input"
+                        placeholder="Image URL (optional)"
+                    >
+                    <button class="post-btn" id="createPostBtn" onclick="createPost()">
+                        Post
+                    </button>
+                </div>
+            </div>
+
+            <!-- Feed Posts -->
+            <div id="feed">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 24px; margin-bottom: 12px;"></i>
+                    <p>Loading your feed...</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sidebar">
+            <div class="profile-card">
+                <div class="profile-avatar" id="userAvatar">{{ username|first|upper }}</div>
+                <div class="profile-info">
+                    <a href="/profile/{{ username }}" id="profileUsername">{{ username }}</a>
+                    <div class="user-full-name" id="userFullName">{{ username }}</div>
+                </div>
+            </div>
+            
+            <!-- Suggestions Section -->
+            <div class="suggestions-section">
+                <div class="suggestions-header">
+                    <span class="suggestions-title">Suggestions For You</span>
+                </div>
+                <div id="suggestionsList">
+                    <div class="loading" style="padding: 20px; font-size: 12px;">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <div class="footer-links">
+                    <a href="#" class="footer-link">About</a> ·
+                    <a href="#" class="footer-link">Help</a> ·
+                    <a href="#" class="footer-link">Press</a> ·
+                    <a href="#" class="footer-link">API</a> ·
+                    <a href="#" class="footer-link">Jobs</a> ·
+                    <a href="#" class="footer-link">Privacy</a> ·
+                    <a href="#" class="footer-link">Terms</a>
+                </div>
+                <div>© 2024 INSTAGRAM CLONE</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Track like states
+        const likedPosts = new Set();
+
+        async function createPost() {
+            const content = document.getElementById("postContent").value.trim();
+            const imageUrl = document.getElementById("imageUrl").value.trim();
+            const btn = document.getElementById("createPostBtn");
+
+            if (!content) {
+                alert("Post content required");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "Posting...";
+
+            try {
+                const res = await fetch("/api/posts/create", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "include",
+                    body: JSON.stringify({
+                        content: content,
+                        image_url: imageUrl
+                    })
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    alert(data.error || "Failed to post");
+                    btn.disabled = false;
+                    btn.innerText = "Post";
+                    return;
+                }
+
+                document.getElementById("postContent").value = "";
+                document.getElementById("imageUrl").value = "";
+
+                loadFeed();
+            } catch (e) {
+                alert("Server error");
+            }
+
+            btn.disabled = false;
+            btn.innerText = "Post";
+        }
+
+        async function loadFeed() {
+            const feed = document.getElementById("feed");
+            feed.innerHTML = "<p style='padding:20px;text-align:center;color:#8e8e8e'><i class='fas fa-spinner fa-spin'></i><br>Loading...</p>";
+
+            try {
+                const res = await fetch("/api/posts/posts", {
+                    credentials: "include"
+                });
+
+                const data = await res.json();
+                feed.innerHTML = "";
+
+                if (!data.posts || data.posts.length === 0) {
+                    feed.innerHTML = `
+                        <div style="text-align:center;padding:60px;color:#8e8e8e">
+                            <i class="fas fa-camera" style="font-size:48px;margin-bottom:16px;display:block;"></i>
+                            <p style="font-size:18px;margin-bottom:8px;">No posts yet</p>
+                            <p style="font-size:14px;">Follow some users to see their posts in your feed!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                data.posts.forEach(post => {
+                    // Track initial like state
+                    if (post.is_liked) {
+                        likedPosts.add(post._id);
+                    }
+
+                    const postDiv = document.createElement('div');
+                    postDiv.className = 'post-card';
+                    postDiv.innerHTML = `
+                        <div class="post-header">
+                            <div class="post-avatar">${post.username ? post.username[0].toUpperCase() : 'U'}</div>
+                            <a href="/profile/${post.username}" class="post-username">${post.username || 'Unknown'}</a>
+                        </div>
+
+                        ${post.image_url ? `<img src="${post.image_url}" class="post-image" alt="Post image">` : ''}
+
+                        <div class="post-actions">
+                            <span class="post-action ${post.is_liked ? 'liked' : ''}" id="like-${post._id}" onclick="toggleLike('${post._id}')">
+                                <i class="fa${post.is_liked ? 's' : 'r'} fa-heart"></i>
+                            </span>
+                            <span class="post-action"><i class="far fa-comment"></i></span>
+                            <span class="post-action"><i class="far fa-paper-plane"></i></span>
+                        </div>
+
+                        <div class="post-likes" id="likes-${post._id}">
+                            <span id="like-count-${post._id}">${post.like_count || 0}</span> ${(post.like_count === 1) ? 'like' : 'likes'}
+                        </div>
+
+                        <div class="post-caption">
+                            <a href="/profile/${post.username}" class="post-username">${post.username}</a>
+                            ${post.content}
+                        </div>
+
+                        <div class="post-time">${formatTime(post.created_at)}</div>
+                    `;
+                    feed.appendChild(postDiv);
+                });
+            } catch (e) {
+                console.error("Load feed error:", e);
+                feed.innerHTML = "<p style='padding:20px;text-align:center;color:#ed4956'>Failed to load feed. Please refresh.</p>";
+            }
+        }
+
+        async function loadSuggestions() {
+            const suggestionsList = document.getElementById("suggestionsList");
+            
+            try {
+                const res = await fetch("/api/suggestions", {
+                    credentials: "include"
+                });
+
+                const data = await res.json();
+                
+                if (!data.suggestions || data.suggestions.length === 0) {
+                    suggestionsList.innerHTML = `
+                        <p style="color: #8e8e8e; font-size: 12px; text-align: center; padding: 20px;">
+                            No suggestions available
+                        </p>
+                    `;
+                    return;
+                }
+
+                suggestionsList.innerHTML = "";
+                
+                data.suggestions.forEach(user => {
+                    const suggestionDiv = document.createElement('div');
+                    suggestionDiv.className = 'suggestion-item';
+                    suggestionDiv.id = `suggestion-${user.user_id}`;
+                    suggestionDiv.innerHTML = `
+                        <div class="suggestion-avatar">${user.username[0].toUpperCase()}</div>
+                        <div class="suggestion-info">
+                            <a href="/profile/${user.username}" class="suggestion-username">${user.username}</a>
+                            <div class="suggestion-name">${user.name}</div>
+                        </div>
+                        <button class="follow-btn" onclick="followUser('${user.username}', '${user.user_id}')">
+                            Follow
+                        </button>
+                    `;
+                    suggestionsList.appendChild(suggestionDiv);
+                });
+            } catch (e) {
+                console.error("Load suggestions error:", e);
+                suggestionsList.innerHTML = `
+                    <p style="color: #ed4956; font-size: 12px; text-align: center; padding: 20px;">
+                        Failed to load suggestions
+                    </p>
+                `;
+            }
+        }
+
+        async function followUser(username, userId) {
+            const suggestionElement = document.getElementById(`suggestion-${userId}`);
+            const followBtn = suggestionElement.querySelector('.follow-btn');
+            
+            followBtn.disabled = true;
+            followBtn.textContent = 'Following...';
+
+            try {
+                const res = await fetch(`/api/users/follow/${username}`, {
+                    method: "POST",
+                    credentials: "include"
+                });
+
+                if (res.ok) {
+                    followBtn.textContent = 'Following';
+                    followBtn.style.color = '#8e8e8e';
+                    
+                    // Remove from suggestions after a short delay
+                    setTimeout(() => {
+                        suggestionElement.style.opacity = '0';
+                        suggestionElement.style.transition = 'opacity 0.3s';
+                        setTimeout(() => {
+                            suggestionElement.remove();
+                            
+                            // Check if no more suggestions
+                            const remainingSuggestions = document.querySelectorAll('.suggestion-item');
+                            if (remainingSuggestions.length === 0) {
+                                document.getElementById("suggestionsList").innerHTML = `
+                                    <p style="color: #8e8e8e; font-size: 12px; text-align: center; padding: 20px;">
+                                        No more suggestions
+                                    </p>
+                                `;
+                            }
+                        }, 300);
+                    }, 500);
+                    
+                    // Refresh feed to show new followed user's posts
+                    setTimeout(() => loadFeed(), 1000);
+                } else {
+                    const data = await res.json();
+                    alert(data.error || "Failed to follow user");
+                    followBtn.disabled = false;
+                    followBtn.textContent = 'Follow';
+                }
+            } catch (e) {
+                console.error("Follow error:", e);
+                alert("Failed to follow user");
+                followBtn.disabled = false;
+                followBtn.textContent = 'Follow';
+            }
+        }
+
+        async function toggleLike(postId) {
+            const likeIcon = document.getElementById(`like-${postId}`);
+            const likeCountSpan = document.getElementById(`like-count-${postId}`);
+            
+            const isLiked = likedPosts.has(postId);
+            const endpoint = isLiked ? "unlike" : "like";
+
+            try {
+                const res = await fetch(`/api/posts/${endpoint}/${postId}`, {
+                    method: "POST",
+                    credentials: "include"
+                });
+
+                if (res.ok) {
+                    // Update like state
+                    if (isLiked) {
+                        likedPosts.delete(postId);
+                        likeIcon.classList.remove('liked');
+                        likeIcon.innerHTML = '<i class="far fa-heart"></i>';
+                        const newCount = Math.max(0, parseInt(likeCountSpan.textContent) - 1);
+                        likeCountSpan.textContent = newCount;
+                    } else {
+                        likedPosts.add(postId);
+                        likeIcon.classList.add('liked');
+                        likeIcon.innerHTML = '<i class="fas fa-heart"></i>';
+                        const newCount = parseInt(likeCountSpan.textContent) + 1;
+                        likeCountSpan.textContent = newCount;
+                    }
+                }
+            } catch (e) {
+                console.error("Like error:", e);
+            }
+        }
+
+        function formatTime(isoTime) {
+            if (!isoTime) return "Just now";
+            
+            try {
+                const postDate = new Date(isoTime);
+                if (isNaN(postDate.getTime())) return "Just now";
+                
+                const now = new Date();
+                const diffMs = now - postDate;
+                const diffSeconds = Math.floor(diffMs / 1000);
+                const diffMinutes = Math.floor(diffSeconds / 60);
+                const diffHours = Math.floor(diffMinutes / 60);
+                const diffDays = Math.floor(diffHours / 24);
+                const diffWeeks = Math.floor(diffDays / 7);
+                
+                if (diffSeconds < 60) return "Just now";
+                if (diffMinutes < 60) return `${diffMinutes} ${diffMinutes === 1 ? 'minute' : 'minutes'} ago`;
+                if (diffHours < 24) return `${diffHours} ${diffHours === 1 ? 'hour' : 'hours'} ago`;
+                if (diffDays < 7) return `${diffDays} ${diffDays === 1 ? 'day' : 'days'} ago`;
+                if (diffWeeks < 4) return `${diffWeeks} ${diffWeeks === 1 ? 'week' : 'weeks'} ago`;
+                
+                // For older posts, show the date
+                const options = { month: 'short', day: 'numeric' };
+                if (postDate.getFullYear() !== now.getFullYear()) {
+                    options.year = 'numeric';
+                }
+                return postDate.toLocaleDateString('en-US', options);
+            } catch (e) {
+                return "Just now";
+            }
+        }
+
+        async function checkNotifications() {
+            try {
+                const res = await fetch("/api/users/activities/unread-count", {
+                    credentials: "include"
+                });
+                const data = await res.json();
+                
+                const badge = document.getElementById("notificationBadge");
+                if (data.unread_count > 0) {
+                    badge.textContent = data.unread_count > 9 ? '9+' : data.unread_count;
+                    badge.style.display = 'flex';
+                } else {
+                    badge.style.display = 'none';
+                }
+            } catch (e) {
+                console.error("Notification check error:", e);
+            }
+        }
+
+        async function showActivities() {
+            try {
+                const res = await fetch("/api/users/activities?limit=10", {
+                    credentials: "include"
+                });
+                const data = await res.json();
+                
+                if (data.activities && data.activities.length > 0) {
+                    let message = "Recent Activities:\n\n";
+                    data.activities.forEach((activity, index) => {
+                        const timeAgo = formatTime(activity.timestamp);
+                        if (activity.type === 'follow') {
+                            message += `${activity.actor_username} followed you - ${timeAgo}\n`;
+                        } else if (activity.type === 'like') {
+                            message += `${activity.actor_username} liked your post - ${timeAgo}\n`;
+                        } else if (activity.type === 'comment') {
+                            message += `${activity.actor_username} commented on your post - ${timeAgo}\n`;
+                        }
+                    });
+                    alert(message);
+                } else {
+                    alert("No new activities");
+                }
+                
+                // Reset badge
+                document.getElementById("notificationBadge").style.display = 'none';
+            } catch (e) {
+                console.error("Activities error:", e);
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener("DOMContentLoaded", () => {
+            loadFeed();
+            loadSuggestions();
+            checkNotifications();
+            
+            // Check for new notifications every 30 seconds
+            setInterval(checkNotifications, 30000);
+        });
+    </script>
+</body>
+</html>
